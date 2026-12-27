@@ -20,6 +20,7 @@ js/dressup.js         换装逻辑（一般不用动）
 js/home.js            首页小人：读你保存的搭配 + 驱动它弹跳（速度/边距在这）
 js/bounce.js          弹跳的数学（纯计算，跟页面无关）
 tools/make_thumbs.py  生成面板缩略图（按 config 里的路径走，可选）
+upload.cmd            双击 = 一键提交并上传到 GitHub
 assets/
   body.png            本体
   outfit/1..7.png     衣服（上衣裤子一体，单选）
@@ -350,9 +351,36 @@ const RESPECT_REDUCED_MOTION = false;   // 见下
 **Q：首页小人会被按钮挡住吗？**
 不会，它 `z-index` 在按钮下面，而且碰到按钮就弹开，不去盖按钮。
 
+---
 
+## 十一、以后改完怎么更新
 
+**最省事：双击 `upload.cmd`** —— 会让你输入一句说明（直接回车就是 `update`），
+然后自动 `git add -A` → `commit` → `push`。
 
-"# video_dressup" 
-"# video_dressup" 
-"# video_dressup" 
+**手动就三条命令**（在 `dressup` 目录里）：
+
+```bash
+git add -A
+git commit -m "这次改了什么"
+git push
+```
+
+- 只改已有文件时 `git commit -am "..."` 也行，但**新增了文件/文件夹必须 `git add -A`**，
+  所以统一用 `add -A` 最省心。
+- 提交前想看看改了啥：`git status`（列文件）、`git diff`（具体内容）。
+- 推完想确认：`git log --oneline -3`，或者刷新 GitHub 页面。
+
+**推不上去怎么办**
+
+报 `Failed to connect` / `Operation timed out`，基本就是 hosts 里钉的 GitHub IP 失效了：
+
+1. 用记事本（管理员）打开 `C:\Windows\System32\drivers\etc\hosts`
+2. 找到 `140.82.113.3	github.com` 这一行
+3. 换个能通的 IP。测法（返回 `200` 就是能用）：
+
+```powershell
+curl.exe -sS -o NUL -w "%{http_code}" --max-time 8 --resolve github.com:443:某个IP https://github.com
+```
+
+4. 或者把那一行删掉，恢复默认 DNS（代价是命令行可能又连不上 GitHub，浏览器不受影响）。
