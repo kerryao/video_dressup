@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>换装小游戏</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-sub page-dressup">
+
+  <header class="topbar">
+    <a class="icon-btn" href="index.html" aria-label="返回首页">←</a>
+    <span class="topbar-title">换装</span>
+  </header>
+
+  <main class="dressup">
+    <!-- ================= 舞台 ================= -->
+    <section class="board">
+      <div class="stage" id="stage" role="img" aria-label="角色预览">
+        <div class="stage-hint" id="stageHint" hidden>还没有穿上任何图层</div>
+      </div>
+    </section>
+
+    <!-- ================= 衣橱 ================= -->
+    <aside class="panel" aria-label="衣橱">
+      <div class="panel-head">
+        <h2>衣橱</h2>
+        <button class="ghost-btn" id="randomBtn" type="button">随机搭配</button>
+      </div>
+
+      <!-- 手机端底部标签栏（桌面端隐藏），按 config 里的 GROUPS 自动生成 -->
+      <div class="tabs" id="tabs" role="tablist" aria-label="分类"></div>
+
+      <!-- 各类别由 js 按 config.js 的 window.GROUPS 生成 -->
+      <div class="panel-groups" id="groups"></div>
+
+      <div class="group" data-group="__layers__">
+        <div class="group-title">
+          图层顺序
+          <span class="muted">上面的盖住下面的</span>
+        </div>
+        <ul class="layer-list" id="layerList"></ul>
+        <div class="row-actions">
+          <button class="ghost-btn" id="resetBtn" type="button">还原默认</button>
+          <button class="ghost-btn primary" id="exportBtn" type="button">导出配置</button>
+        </div>
+        <p class="panel-foot">
+          拖动行首的小点，或点 ↑ ↓ 调整上下层级。调好后点「导出配置」，
+          把内容贴回 <code>js/config.js</code> 就永久生效。
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ================= 导出弹窗 ================= -->
+  <dialog id="exportDialog">
+    <div class="modal-body">
+      <h3>导出图层配置</h3>
+      <p>
+        用下面这段覆盖 <code>js/config.js</code> 里的 <code>window.LAYERS</code>，
+        图层顺序和当前穿着就会成为新的默认值。
+      </p>
+      <pre class="code" id="exportCode"></pre>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="closeExport" type="button">关闭</button>
+        <button class="ghost-btn primary" id="copyExport" type="button">复制</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/dressup.js"></script>
+</body>
+</html>

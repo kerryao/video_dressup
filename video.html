@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>20岁生日快乐!!!</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-sub">
+
+  <header class="topbar">
+    <a class="icon-btn" href="index.html" aria-label="返回首页">←</a>
+    <span class="topbar-title">视频</span>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="video-card">
+      <video id="player" class="video" controls playsinline preload="auto"></video>
+
+      <!-- 视频文件不存在 / 打不开时显示 -->
+      <div class="video-missing" id="missing" hidden>
+        <strong>这里还没有视频</strong>
+        <p>
+          把 1080×1080 的 mp4 放到 <code id="videoPath">assets/video.mp4</code>，
+          刷新就能播。
+        </p>
+        <button class="pill" id="pickBtn" type="button">先选个本地视频看看</button>
+        <input type="file" id="fileInput" accept="video/*" hidden>
+      </div>
+    </div>
+
+    <p class="page-note">音频：【你是说宋亚轩顶着这样一张脸给我唱生日歌祝我生日快乐吗-哔哩哔哩】 https://b23.tv/ixPnZFT</p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+    (function () {
+      var src = window.VIDEO_SRC || 'assets/video.mp4';
+      var player = document.getElementById('player');
+      var missing = document.getElementById('missing');
+      var pickBtn = document.getElementById('pickBtn');
+      var fileInput = document.getElementById('fileInput');
+
+      document.getElementById('videoPath').textContent = src;
+      player.src = src;
+
+      function showMissing() { missing.hidden = false; }
+
+      player.addEventListener('error', showMissing);
+      player.addEventListener('loadedmetadata', function () { missing.hidden = true; });
+      player.addEventListener('playing', function () { missing.hidden = true; });
+
+      // 有些情况下 error 不会冒到 <video> 上，兜底查一次
+      window.setTimeout(function () {
+        if (player.error || player.networkState === 3) showMissing();
+      }, 1200);
+
+      pickBtn.addEventListener('click', function () { fileInput.click(); });
+      fileInput.addEventListener('change', function () {
+        var file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        missing.hidden = true;
+        player.src = URL.createObjectURL(file);
+        player.load();
+        player.play().catch(function () { /* 自动播放被拦就手动点 */ });
+      });
+    })();
+  </script>
+</body>
+</html>
