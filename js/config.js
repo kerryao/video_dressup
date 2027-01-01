@@ -47,8 +47,8 @@ window.VIDEO_SRC = 'assets/video.mp4';
    ========================================================================== */
 window.GROUPS = [
   { id: 'body', label: '本体', single: true, required: true },
-  { id: 'shoes', label: '鞋子', single: true },
   { id: 'outfit', label: '衣服', single: true },
+  { id: 'eyeglasses', label: '眼镜', single: true },
   { id: 'other', label: '其他', single: false },
   { id: 'hat', label: '帽子', single: true },
 ];
@@ -56,7 +56,7 @@ window.GROUPS = [
 /* ==========================================================================
    图层
    --------------------------------------------------------------------------
-   ★ 数组顺序 = 层级。下面按「鞋子 → 衣服 → 其他 → 帽子」排好了，
+   ★ 数组顺序 = 层级。下面按「 衣服 → 其他 → 帽子」排好了，
      以后加新图，插在对应那一段里就行。
    ========================================================================== */
 window.LAYERS = [
@@ -69,17 +69,6 @@ window.LAYERS = [
     thumb: 'assets/thumbs/body.png',
     on: true,
   },
-
-  /* ------------------- 鞋子（最低的衣物层，素材待加） -------------------
-     加图示例，放在这个位置就是「压在本体上面、衣服下面」：
-     {
-       id: 'shoes-1',
-       name: '鞋 1',
-       group: 'shoes',
-       src: 'assets/shoes/1.png',
-       on: false,
-     },
-  --------------------------------------------------------------------- */
 
   /* ------------------------------- 衣服 ------------------------------- */
   {
@@ -139,7 +128,24 @@ window.LAYERS = [
     on: false,
   },
 
-  /* ------------------------------- 其他 ------------------------------- */
+  /* ------------------------------- 眼镜 ------------------------------- */
+  {
+    id: 'eyeglasses-1',
+    name: '眼镜 1',
+    group: 'eyeglasses',
+    src: 'assets/eyeglasses/1.png',
+    thumb: 'assets/thumbs/eyeglasses-1.png',
+    on: false,
+  },
+  {
+    id: 'eyeglasses-2',
+    name: '眼镜 2',
+    group: 'eyeglasses',
+    src: 'assets/eyeglasses/2.png',
+    thumb: 'assets/thumbs/eyeglasses-2.png',
+    on: false,
+  },
+ /* ------------------------------- 其他 ------------------------------- */
   {
     id: 'extra-1',
     name: '配饰 1',
@@ -180,6 +186,30 @@ window.LAYERS = [
     thumb: 'assets/thumbs/extra-5.png',
     on: false,
   },
+  {
+    id: 'extra-6',
+    name: '配饰 6',
+    group: 'other',
+    src: 'assets/extra/6.png',
+    thumb: 'assets/thumbs/extra-6.png',
+    on: false,
+  },
+  {
+    id: 'extra-7',
+    name: '配饰 7',
+    group: 'other',
+    src: 'assets/extra/7.png',
+    thumb: 'assets/thumbs/extra-7.png',
+    on: false,
+  },
+  {
+    id: 'extra-8',
+    name: '配饰 8',
+    group: 'other',
+    src: 'assets/extra/8.png',
+    thumb: 'assets/thumbs/extra-8.png',
+    on: false,
+  },
 
     /* ------------------ 帽子（最上层，盖在所有东西上面） ------------------ */
   {
@@ -196,6 +226,14 @@ window.LAYERS = [
     group: 'hat',
     src: 'assets/hat/2.png',
     thumb: 'assets/thumbs/hat-2.png',
+    on: false,
+  },
+  {
+    id: 'hat-3',
+    name: '帽子 3',
+    group: 'hat',
+    src: 'assets/hat/3.png',
+    thumb: 'assets/thumbs/hat-3.png',
     on: false,
   },
 ];
