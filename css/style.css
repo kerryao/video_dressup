@@ -774,6 +774,14 @@ pre.code {
 
   .tabs { display: flex; }
 
+  /* 手机上一行放得下全部标签：等分宽度，不再横向裁切 */
+  .panel .tab {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 9px 2px;
+    text-align: center;
+  }
+
   /* 只显示当前选中的分类 */
   .panel .group { display: none; }
   .panel .group.is-active { display: flex; }
